@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.title }}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        .language-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .lang-btn.active {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            transform: scale(1.05);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .code-section, .output-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .code-editor {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            background: #f7fafc;
+        }
+        
+        .code-editor:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .run-btn {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+        }
+        
+        .run-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+        }
+        
+        .run-btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .output {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            min-height: 200px;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+        
+        .error {
+            color: #fc8181;
+        }
+        
+        .success {
+            color: #68d391;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-selector {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 8px;
+            }
+            
+            .lang-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .language-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .lang-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-code"></i> {{ t.title }}</h1>
+            
+            <div class="language-selector">
+                <!-- Indian Languages -->
+                <a href="?lang=en" class="lang-btn {{ 'active' if lang == 'en' else '' }}">
+                    <i class="fas fa-flag-usa"></i> English
+                </a>
+                <a href="?lang=hi" class="lang-btn {{ 'active' if lang == 'hi' else '' }}">
+                    <i class="fas fa-flag"></i> हिन्दी
+                </a>
+                <a href="?lang=bn" class="lang-btn {{ 'active' if lang == 'bn' else '' }}">
+                    <i class="fas fa-flag"></i> বাংলা
+                </a>
+                <a href="?lang=pa" class="lang-btn {{ 'active' if lang == 'pa' else '' }}">
+                    <i class="fas fa-flag"></i> ਪੰਜਾਬੀ
+                </a>
+                <a href="?lang=hr" class="lang-btn {{ 'active' if lang == 'hr' else '' }}">
+                    <i class="fas fa-flag"></i> हरियाणवी
+                </a>
+                <a href="?lang=ta" class="lang-btn {{ 'active' if lang == 'ta' else '' }}">
+                    <i class="fas fa-flag"></i> தமிழ்
+                </a>
+                <a href="?lang=te" class="lang-btn {{ 'active' if lang == 'te' else '' }}">
+                    <i class="fas fa-flag"></i> తెలుగు
+                </a>
+                <a href="?lang=gu" class="lang-btn {{ 'active' if lang == 'gu' else '' }}">
+                    <i class="fas fa-flag"></i> ગુજરાતી
+                </a>
+                <a href="?lang=mr" class="lang-btn {{ 'active' if lang == 'mr' else '' }}">
+                    <i class="fas fa-flag"></i> मराठी
+                </a>
+                <a href="?lang=kn" class="lang-btn {{ 'active' if lang == 'kn' else '' }}">
+                    <i class="fas fa-flag"></i> ಕನ್ನಡ
+                </a>
+                <a href="?lang=ml" class="lang-btn {{ 'active' if lang == 'ml' else '' }}">
+                    <i class="fas fa-flag"></i> മലയാളം
+                </a>
+                <a href="?lang=or" class="lang-btn {{ 'active' if lang == 'or' else '' }}">
+                    <i class="fas fa-flag"></i> ଓଡ଼ିଆ
+                </a>
+                <a href="?lang=as" class="lang-btn {{ 'active' if lang == 'as' else '' }}">
+                    <i class="fas fa-flag"></i> অসমীয়া
+                </a>
+                <a href="?lang=ne" class="lang-btn {{ 'active' if lang == 'ne' else '' }}">
+                    <i class="fas fa-flag"></i> नेपाली
+                </a>
+                <a href="?lang=ur" class="lang-btn {{ 'active' if lang == 'ur' else '' }}">
+                    <i class="fas fa-flag"></i> اردو
+                </a>
+                
+                <!-- International Languages -->
+                <a href="?lang=es" class="lang-btn {{ 'active' if lang == 'es' else '' }}">
+                    <i class="fas fa-flag"></i> Español
+                </a>
+                <a href="?lang=fr" class="lang-btn {{ 'active' if lang == 'fr' else '' }}">
+                    <i class="fas fa-flag"></i> Français
+                </a>
+                <a href="?lang=de" class="lang-btn {{ 'active' if lang == 'de' else '' }}">
+                    <i class="fas fa-flag"></i> Deutsch
+                </a>
+                <a href="?lang=zh" class="lang-btn {{ 'active' if lang == 'zh' else '' }}">
+                    <i class="fas fa-flag"></i> 中文
+                </a>
+                <a href="?lang=ja" class="lang-btn {{ 'active' if lang == 'ja' else '' }}">
+                    <i class="fas fa-flag"></i> 日本語
+                </a>
+                <a href="?lang=ar" class="lang-btn {{ 'active' if lang == 'ar' else '' }}">
+                    <i class="fas fa-flag"></i> العربية
+                </a>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="code-section">
+                <h2 class="section-title">
+                    <i class="fas fa-code"></i> {{ t.code_editor }}
+                </h2>
+                <textarea id="codeEditor" class="code-editor" placeholder="{{ t.enter_code }}">print("Hello, World!")
+print("Welcome to the multilingual code runner!")
+for i in range(5):
+    print(f"Count: {i}")</textarea>
+                <button id="runBtn" class="run-btn">
+                    <i class="fas fa-play"></i> {{ t.run_code }}
+                </button>
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    {{ t.executing }}
+                </div>
+            </div>
+            
+            <div class="output-section">
+                <h2 class="section-title">
+                    <i class="fas fa-terminal"></i> {{ t.output }}
+                </h2>
+                <div id="output" class="output">{{ t.output_placeholder }}</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-globe"></i> {{ t.footer }}</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('runBtn').addEventListener('click', async function() {
+            const code = document.getElementById('codeEditor').value;
+            const output = document.getElementById('output');
+            const loading = document.getElementById('loading');
+            const runBtn = document.getElementById('runBtn');
+            
+            if (!code.trim()) {
+                output.innerHTML = '<span class="error">Please enter some code to run!</span>';
+                return;
+            }
+            
+            runBtn.disabled = true;
+            loading.style.display = 'block';
+            output.innerHTML = '';
+            
+            try {
+                const response = await fetch('/execute_code', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        code: code,
+                        language: 'python'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    if (result.output) {
+                        output.innerHTML = `<span class="success">${result.output}</span>`;
+                    } else {
+                        output.innerHTML = '<span class="success">Code executed successfully (no output)</span>';
+                    }
+                } else {
+                    output.innerHTML = `<span class="error">Error: ${result.error}</span>`;
+                }
+            } catch (error) {
+                output.innerHTML = `<span class="error">Network error: ${error.message}</span>`;
+            } finally {
+                runBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        });
+        
+        // Auto-resize textarea
+        const textarea = document.getElementById('codeEditor');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+    </script>
+</body>
+</html>

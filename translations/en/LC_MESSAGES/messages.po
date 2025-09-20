@@ -1,0 +1,29 @@
+# English translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: en\n"
+
+msgid "Code Runner & Multilingual App"
+msgstr "Code Runner & Multilingual App"
+
+msgid "Code Editor"
+msgstr "Code Editor"
+
+msgid "Enter your Python code here..."
+msgstr "Enter your Python code here..."
+
+msgid "Run Code"
+msgstr "Run Code"
+
+msgid "Executing code..."
+msgstr "Executing code..."
+
+msgid "Output"
+msgstr "Output"
+
+msgid "Output will appear here..."
+msgstr "Output will appear here..."
+
+msgid "Multilingual Code Runner - Built with Flask & Babel"
+msgstr "Multilingual Code Runner - Built with Flask & Babel"

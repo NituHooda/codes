@@ -1,0 +1,29 @@
+# Chinese translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: zh\n"
+
+msgid "Code Runner & Multilingual App"
+msgstr "代码运行器和多语言应用"
+
+msgid "Code Editor"
+msgstr "代码编辑器"
+
+msgid "Enter your Python code here..."
+msgstr "在此输入您的Python代码..."
+
+msgid "Run Code"
+msgstr "运行代码"
+
+msgid "Executing code..."
+msgstr "正在执行代码..."
+
+msgid "Output"
+msgstr "输出"
+
+msgid "Output will appear here..."
+msgstr "输出将在此显示..."
+
+msgid "Multilingual Code Runner - Built with Flask & Babel"
+msgstr "多语言代码运行器 - 使用Flask和Babel构建"

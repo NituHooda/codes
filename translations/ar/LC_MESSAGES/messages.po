@@ -1,0 +1,29 @@
+# Arabic translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: ar\n"
+
+msgid "Code Runner & Multilingual App"
+msgstr "مشغل الكود والتطبيق متعدد اللغات"
+
+msgid "Code Editor"
+msgstr "محرر الكود"
+
+msgid "Enter your Python code here..."
+msgstr "أدخل كود Python الخاص بك هنا..."
+
+msgid "Run Code"
+msgstr "تشغيل الكود"
+
+msgid "Executing code..."
+msgstr "جاري تنفيذ الكود..."
+
+msgid "Output"
+msgstr "المخرجات"
+
+msgid "Output will appear here..."
+msgstr "ستظهر المخرجات هنا..."
+
+msgid "Multilingual Code Runner - Built with Flask & Babel"
+msgstr "مشغل الكود متعدد اللغات - مبني بـ Flask و Babel"

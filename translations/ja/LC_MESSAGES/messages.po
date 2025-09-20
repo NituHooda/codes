@@ -1,0 +1,29 @@
+# Japanese translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: ja\n"
+
+msgid "Code Runner & Multilingual App"
+msgstr "コードランナー＆多言語アプリ"
+
+msgid "Code Editor"
+msgstr "コードエディター"
+
+msgid "Enter your Python code here..."
+msgstr "ここにPythonコードを入力してください..."
+
+msgid "Run Code"
+msgstr "コードを実行"
+
+msgid "Executing code..."
+msgstr "コードを実行中..."
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Output will appear here..."
+msgstr "出力はここに表示されます..."
+
+msgid "Multilingual Code Runner - Built with Flask & Babel"
+msgstr "多言語コードランナー - FlaskとBabelで構築"

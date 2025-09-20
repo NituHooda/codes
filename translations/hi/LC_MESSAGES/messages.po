@@ -1,0 +1,29 @@
+# Hindi translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: hi\n"
+
+msgid "Code Runner & Multilingual App"
+msgstr "कोड रनर और बहुभाषी ऐप"
+
+msgid "Code Editor"
+msgstr "कोड संपादक"
+
+msgid "Enter your Python code here..."
+msgstr "अपना Python कोड यहाँ दर्ज करें..."
+
+msgid "Run Code"
+msgstr "कोड चलाएं"
+
+msgid "Executing code..."
+msgstr "कोड निष्पादित हो रहा है..."
+
+msgid "Output"
+msgstr "आउटपुट"
+
+msgid "Output will appear here..."
+msgstr "आउटपुट यहाँ दिखाई देगा..."
+
+msgid "Multilingual Code Runner - Built with Flask & Babel"
+msgstr "बहुभाषी कोड रनर - Flask और Babel के साथ निर्मित"
